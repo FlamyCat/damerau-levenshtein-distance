@@ -26,8 +26,7 @@ int damerau_levenshtein(const std::string &s1, const std::string &s2) {
 
                 const auto transposition_cost = i > 1 && j > 1 &&
                         s1[i - 2] == s2[j - 1] && s1[i - 1] == s2[j - 2]
-                    ? distance[i - 2][j - 2] +
-                        damerau_levenshtein(s1[i - 2], s2[j - 2])
+                    ? distance[i - 2][j - 2] + 1
                     : std::numeric_limits<int>::max();
 
                 distance[i][j] = std::min(

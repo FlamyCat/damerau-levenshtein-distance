@@ -4,8 +4,8 @@ project(damerau_levenshtein_distance)
 set(CMAKE_CXX_STANDARD 23)
 
 add_executable(damerau_levenshtein_distance 
-  main.cpp
-  damerau_levenshtein.cpp
+  src/main.cpp
+  src/damerau_levenshtein.cpp
 )
 
 Include(FetchContent)
@@ -19,8 +19,8 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(Catch2)
 
 add_executable(tests
-  test.cpp
-  damerau_levenshtein.cpp
+  src/test.cpp
+  src/damerau_levenshtein.cpp
 )
 
 target_link_libraries(tests PRIVATE Catch2::Catch2WithMain)

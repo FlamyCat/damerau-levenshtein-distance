@@ -47,3 +47,18 @@ TEST_CASE("Multiple operations", "[custom]") {
     REQUIRE(damerau_levenshtein("abc", "bcd") == 2);
     REQUIRE(damerau_levenshtein(" kitten", "sitting") == 4);
 }
+
+TEST_CASE("LDL: identical strings", "[ldl]") {
+    REQUIRE(lopatkin_damerau_levenshtein("abc", "abc") == 0);
+    REQUIRE(lopatkin_damerau_levenshtein("", "") == 0);
+}
+
+TEST_CASE("LDL: adjacent transposition", "[ldl]") {
+    REQUIRE(lopatkin_damerau_levenshtein("ab", "ba") == 1);
+    REQUIRE(lopatkin_damerau_levenshtein("abc", "bac") == 1);
+}
+
+TEST_CASE("LDL: non-adjacent transposition", "[ldl]") {
+    REQUIRE(lopatkin_damerau_levenshtein("acb", "bca") == 1);
+    REQUIRE(lopatkin_damerau_levenshtein("abcdef", "afcdeb") == 1);
+}
